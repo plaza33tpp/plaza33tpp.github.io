@@ -6,20 +6,16 @@ Carta digital del **Restaurante Plaza 33** (cocina peruana y amazónica), pensad
 
 ## ¿Cómo actualizar precios o platos?
 
-Todo el contenido vive en [`index.html`](index.html). Para cambiar un precio o una descripción:
+La carta ya no se edita aquí. Se genera desde el proyecto `plaza33-web`:
 
-1. Abre `index.html` y busca el nombre del plato (⌘F).
-2. Edita el texto o el número del precio.
-3. Guarda y sube el cambio (o pídele a Claude que lo haga).
+1. Edita `data/menu.json` en `plaza33-web`.
+2. Corre `python3 build.py --pages ../carta-plaza33`.
+3. Sube el cambio de esta carpeta con `git push plaza33 main` (o pídele a Claude que lo haga).
 
 El sitio se actualiza solo en 1–2 minutos. **El código QR no cambia nunca** — apunta a esta misma dirección, así que no hay que reimprimir nada.
 
 ## Estructura
 
-- `index.html` — la carta completa (diseño, iconos y datos, todo en un archivo).
-- `assets/` — ilustraciones botánicas, logo y favicon.
+- `index.html` — la carta completa, generada por `plaza33-web`.
+- `assets/` — estilos, script de idiomas, ilustraciones botánicas y favicon.
 - `qr/` — material imprimible del QR (no se publica en el sitio).
-
-## Iconos de proteína
-
-Cada plato muestra iconos de sus proteínas principales: camarón, pescado, res, pollo, cerdo, pulpo, conchas, queso y huevo. La referencia aparece al inicio de la carta.

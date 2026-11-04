@@ -1,0 +1,296 @@
+/* Plaza 33 · estilos compartidos (inicio, carta, 404) */
+:root{
+  --crema:#EDE6D8; --crema-deep:#E4DAC6; --panel:#EFE9DD;
+  --ink:#211C15; --muted:#6E6553;
+  --tan:#C6B596; --tan-soft:#D6CAB2;
+  --olive:#5E5636; --olive-deep:#4A4A2C; --green:#4C5A34; --terracota:#B85744;
+  --maxw:720px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--crema-deep); color:var(--ink);
+  font-family:"Jost",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-weight:400; line-height:1.5;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+.frame{
+  position:relative; max-width:var(--maxw); margin:0 auto; background:var(--crema);
+  padding:clamp(20px,5.2vw,44px) clamp(16px,4.5vw,40px) 0;
+  box-shadow:0 0 40px rgba(60,50,30,.12);
+  overflow:hidden;
+}
+.frame::before{content:"";position:absolute;inset:7px;border:1.5px solid var(--tan);pointer-events:none;z-index:6}
+.frame::after{content:"";position:absolute;inset:12px;border:1px solid var(--tan-soft);pointer-events:none;z-index:6}
+
+/* ---- hero ---- */
+.botanic{width:100%;background-position:center;background-repeat:no-repeat;background-size:contain}
+.botanic-top{aspect-ratio:2338/408;background-image:url("/assets/botanica-top.webp")}
+.botanic-bottom{aspect-ratio:2338/465;background-image:url("/assets/botanica-bottom.webp")}
+.brand{text-align:center;margin-top:clamp(6px,2vw,14px)}
+.brand-link{display:inline-block;color:inherit;text-decoration:none}
+.brand-box{
+  display:inline-flex;flex-direction:column;align-items:center;
+  padding:clamp(12px,3.2vw,20px) clamp(22px,7vw,46px) clamp(14px,3.4vw,22px);
+  border:1.6px solid var(--tan); outline:1px solid var(--tan); outline-offset:4px;
+}
+.brand-sup{font-size:clamp(.62rem,2.3vw,.8rem);letter-spacing:.36em;text-transform:uppercase;font-weight:500;color:var(--ink);margin-bottom:2px;padding-left:.36em}
+.brand-name{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(1.9rem,8vw,2.9rem);letter-spacing:.1em;line-height:1;padding-left:.1em}
+.brand-num{font-family:"Playfair Display",serif;font-weight:800;font-size:clamp(3.2rem,15vw,5.2rem);line-height:.82;margin-top:2px}
+.brand-dots{display:block;width:clamp(52px,16vw,80px);height:0;border-top:2px dotted var(--tan);margin-top:clamp(8px,2vw,12px)}
+.brand-tag{font-size:clamp(.7rem,2.6vw,.86rem);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:300;margin:clamp(10px,2.6vw,16px) 0 0}
+
+/* ---- barra fija de secciones + idioma ---- */
+.catnav{position:sticky;top:0;z-index:20;display:flex;align-items:center;margin:clamp(14px,3.5vw,22px) calc(-1*clamp(16px,4.5vw,40px)) 0;
+  background:rgba(238,232,220,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid var(--tan);border-bottom:1px solid var(--tan)}
+.catnav-inner{flex:1 1 auto;min-width:0;display:flex;gap:clamp(10px,2.6vw,20px);overflow-x:auto;scrollbar-width:none;
+  padding:0 clamp(18px,5vw,42px);white-space:nowrap;scroll-behavior:smooth}
+.catnav-inner::-webkit-scrollbar{display:none}
+.catnav a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;font-size:.7rem;letter-spacing:.13em;
+  text-transform:uppercase;font-weight:400;color:var(--muted);text-decoration:none;padding:0 2px;
+  border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.catnav a:hover{color:var(--ink)}
+.catnav a.active{color:var(--olive);border-bottom-color:var(--terracota);font-weight:500}
+.langwrap{position:relative;flex:0 0 auto;display:flex}
+.langbtn{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 6px 0 12px;background:none;
+  border:0;border-left:1px solid var(--tan);color:var(--muted);font-family:inherit;font-size:.7rem;
+  letter-spacing:.12em;text-transform:uppercase;font-weight:500;cursor:pointer}
+.langbtn:hover{color:var(--ink)}
+.langbtn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5}
+.langmenu{position:absolute;right:0;top:calc(100% + 2px);background:var(--crema);border:1px solid var(--tan);
+  box-shadow:0 8px 22px rgba(50,40,20,.18);border-radius:5px;padding:4px;display:none;z-index:60;min-width:138px}
+.langmenu.open{display:block}
+.langmenu button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 13px;font-family:inherit;
+  font-size:.82rem;color:var(--ink);cursor:pointer;border-radius:3px;letter-spacing:.02em}
+.langmenu button:hover{background:var(--crema-deep)}
+.langmenu button[aria-current="true"]{color:var(--olive);font-weight:600}
+
+/* ---- leyenda de iconos ---- */
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px clamp(12px,3vw,20px);
+  padding:clamp(14px,3vw,20px) 4px;border-bottom:1px solid var(--tan-soft);
+  font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.legend .leg{display:inline-flex;align-items:center;gap:5px}
+.legend .ic svg{width:16px;height:16px}
+
+/* ---- iconos ---- */
+.ic{display:inline-flex;color:var(--olive)}
+.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dish-icons{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:7px 0 3px}
+
+/* ---- secciones y platos ---- */
+.menu{position:relative;z-index:2}
+.section,.block{padding:clamp(26px,6vw,44px) 0 clamp(6px,2vw,12px);scroll-margin-top:58px}
+.section-title{text-align:center;margin:0 0 clamp(14px,3.4vw,22px);line-height:1.18;text-wrap:balance}
+.section-title span{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(1.34rem,5.6vw,1.95rem);line-height:1.18;
+  letter-spacing:.11em;text-transform:uppercase;color:var(--ink)}
+.section-title::after{content:"";display:block;width:72px;height:1.5px;margin:9px auto 0;background:var(--ink)}
+.section-note{text-align:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1rem;
+  letter-spacing:.03em;color:var(--muted);margin:-6px 0 18px;text-wrap:balance}
+.block-title{text-align:center;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.22rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink);margin:clamp(28px,6vw,40px) 0 10px}
+.block-title:first-child{margin-top:0}
+.block-title + .section-note{margin-top:0}
+.dishes{max-width:558px;margin:0 auto}
+.dish{text-align:center;padding:clamp(13px,2.8vw,18px) 0}
+.dish-name{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(1.08rem,4vw,1.28rem);
+  letter-spacing:.05em;text-transform:uppercase;color:var(--ink);margin:0;line-height:1.22;text-wrap:balance}
+.dish-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:.98rem;line-height:1.25;color:var(--olive);margin:1px 0 0}
+.dish-orig{display:none;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.82rem;color:var(--muted);margin:2px 0 0;letter-spacing:.02em}
+.dish-desc{font-weight:300;font-size:.83rem;line-height:1.55;color:var(--muted);max-width:44ch;margin:4px auto 0}
+.dish-price{font-weight:500;font-size:.92rem;letter-spacing:.06em;color:var(--olive);margin:8px 0 0}
+.dish-badge{display:inline-flex;align-items:center;gap:6px;margin:0 0 6px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--terracota)}
+.dish-badge svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* carta: nombre a la izquierda y precio a la derecha */
+.menu .dish{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:start;text-align:left}
+.menu .dish > *{grid-column:1/-1}
+.menu .dish > .dish-name{grid-column:1;overflow-wrap:break-word}
+.menu .dish > .dish-sub,.menu .dish > .dish-orig,.menu .dish > .dish-icons{grid-column:1}
+.menu .dish > .dish-price{grid-column:2;grid-row:1 / span 2;margin:0;text-align:right;white-space:nowrap;font-size:1rem}
+.menu .dish-icons{justify-content:flex-start;margin:6px 0 1px}
+.menu .dish-desc{max-width:none;margin:5px 0 0}
+.menu .dish-price p{margin:0}
+.menu .dish-price .pl{font-weight:300;font-size:.8em;color:var(--muted)}
+.menu .dish-price .pu{display:block;margin-left:0}
+.dishes .dish:not(:last-child){border-bottom:1px solid var(--tan-soft)}
+.dishes .dish:has(+ .dish-box){border-bottom:0}
+
+/* recuadros: sección De Autor y platos al sartén */
+.section-destacada{margin-top:clamp(24px,5.4vw,36px);padding:clamp(22px,5vw,32px) clamp(14px,3.6vw,28px) clamp(8px,2vw,14px);
+  background:var(--panel);border:1.5px solid var(--tan);outline:1px solid var(--tan);outline-offset:3px}
+.menu .dish-box{position:relative;margin:clamp(16px,3.4vw,22px) 0;padding:20px clamp(12px,3vw,18px) 14px;background:var(--panel);
+  border:1.5px solid var(--tan);outline:1px solid var(--tan-soft);outline-offset:2px}
+.menu .dish-badge{position:absolute;top:0;left:12px;transform:translateY(-50%);margin:0;padding:1px 9px;background:var(--crema);border:1px solid var(--tan)}
+
+/* precio: número pelado (ES) / S/ + ≈USD (otros idiomas) */
+.pu{font-size:.74em;color:var(--muted);font-weight:400;letter-spacing:.02em}
+.pu:not(:empty){margin-left:5px}
+
+/* ---- crea tu pasta ---- */
+.builder{max-width:558px;margin:clamp(22px,4.6vw,32px) auto clamp(14px,3vw,22px);padding:clamp(18px,4vw,26px) clamp(14px,3.6vw,24px);
+  background:var(--panel);border:1.5px solid var(--tan);outline:1px solid var(--tan-soft);outline-offset:3px}
+.builder-title{text-align:center;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.34rem;letter-spacing:.12em;text-transform:uppercase;margin:0}
+.builder-dish{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin:12px 0 0}
+.builder-dish > span:first-child{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase;line-height:1.2}
+.builder-base{white-space:nowrap;font-size:.92rem;font-weight:500;color:var(--olive)}
+.builder-step{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--olive-deep);font-weight:500;margin:16px 0 4px}
+.builder-list{list-style:none;padding:0;margin:0}
+.builder-list li{font-weight:300;font-size:.88rem;padding:6px 0;border-bottom:1px dotted var(--tan)}
+.builder-list li:last-child{border-bottom:none}
+.price-list li{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.add-name{min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.add-name .dish-icons{margin:0}
+.add-price{flex:0 0 auto;text-align:right;white-space:nowrap;font-weight:500;color:var(--olive)}
+.add-price > *{display:block}
+.add-price small{font-weight:400;font-size:.76rem;color:var(--muted)}
+
+/* ---- listas con precio ---- */
+.drink-list{list-style:none;max-width:558px;padding:0;margin:0 auto}
+.drink-list li{display:flex;align-items:baseline;gap:6px;padding:5px 0;font-size:.92rem;line-height:1.3}
+.dn-wrap{min-width:0}
+.drink-list .dn{font-weight:400;color:var(--ink)}
+.drink-list .dq{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:.9rem;line-height:1.2;color:var(--muted)}
+.drink-list .dot-lead{flex:1;min-width:14px;border-bottom:1px dotted var(--tan);transform:translateY(-3px)}
+.drink-list .dp{font-weight:500;color:var(--olive);white-space:nowrap}
+
+/* inglés bajo el español en mocktails y portada: solo cuando la carta está en español */
+.en-line{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.9rem;line-height:1.35;color:var(--muted);margin:3px 0 0}
+html:not([lang="es"]) .en-line{display:none}
+
+/* ======================= BEBIDAS Y BARRA ======================= */
+.barra{--b-bg:#1D2319;--b-ink:#F0E9DB;--b-soft:#C5BEA9;--b-gold:#D2BA84;--b-line:rgba(210,186,132,.3);
+  position:relative;margin:clamp(34px,8vw,54px) calc(-1*clamp(16px,4.5vw,40px)) 0;
+  padding:clamp(34px,8vw,56px) clamp(22px,6vw,46px) clamp(22px,5vw,34px);
+  background:radial-gradient(130% 44rem at 50% 0,rgba(210,186,132,.09),transparent 70%),var(--b-bg);color:var(--b-ink)}
+.barra-cover{text-align:center;max-width:520px;margin:0 auto clamp(10px,3vw,20px)}
+.barra-botanic{max-width:560px;aspect-ratio:1200/237;margin:0 auto clamp(16px,4vw,26px);opacity:.8;
+  background:url("/assets/botanica-oro.webp") center/contain no-repeat}
+.barra-title{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(1.65rem,7vw,2.4rem);line-height:1.12;letter-spacing:.03em;
+  color:var(--b-gold);margin:0 0 14px;text-wrap:balance}
+.barra-text{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.14rem;line-height:1.45;color:var(--b-ink);margin:0}
+.barra-cover .en-line{font-size:1rem;margin-top:10px}
+.barra .en-line{color:var(--b-soft)}
+.barra .section-title span{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(1.18rem,4.8vw,1.55rem);letter-spacing:.1em;color:var(--b-gold)}
+.barra .section-title::after{height:4px;margin-top:11px;background:none;border-top:1px solid var(--b-gold);border-bottom:1px solid var(--b-line)}
+.barra .section-note,.barra .dish-sub,.barra .dish-orig,.barra .drink-list .dq,.barra .pu{color:var(--b-soft)}
+.barra .block-title{color:var(--b-gold)}
+.barra .dish-name,.barra .drink-list .dn{color:var(--b-ink)}
+.barra .dish-desc{color:var(--b-ink);opacity:.84}
+.barra .dish-price,.barra .drink-list .dp{color:var(--b-gold)}
+.barra .drink-list .dot-lead{border-bottom-color:var(--b-line)}
+.barra .dishes .dish:not(:last-child){border-bottom-color:var(--b-line)}
+.barra .dish-box{background:rgba(210,186,132,.07);border-color:var(--b-gold);outline-color:var(--b-line)}
+
+/* promo 2 × 50 */
+.section-promo .promo-banner{text-align:center;max-width:430px;margin:0 auto clamp(18px,4vw,26px);padding:clamp(18px,4.4vw,26px) 14px clamp(16px,4vw,22px);
+  border:1px solid var(--b-gold);outline:1px solid var(--b-line);outline-offset:4px}
+.promo-kicker{font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--b-gold);margin:0;padding-left:.32em}
+.promo-big{font-family:"Playfair Display",serif;font-weight:800;font-size:clamp(3rem,15vw,4.4rem);line-height:1.05;font-variant-numeric:lining-nums;color:var(--b-ink);margin:4px 0 2px}
+html:not([lang="es"]) .promo-big{font-size:clamp(2.3rem,11vw,3.3rem)}
+.promo-big .pu{display:block;margin:6px 0 4px;font-family:"Jost",sans-serif;font-size:.8rem;font-weight:400;line-height:1.2;letter-spacing:.04em;color:var(--b-soft)}
+.promo-title{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(1.14rem,4.8vw,1.4rem);letter-spacing:.16em;text-transform:uppercase;color:var(--b-gold);margin:0}
+.promo-title span{font:inherit}
+.promo-single{font-size:.8rem;letter-spacing:.04em;color:var(--b-soft);margin:8px 0 0}
+.promo-list{list-style:none;max-width:560px;margin:0 auto;padding:0;columns:2;column-gap:22px}
+.promo-list li{break-inside:avoid;padding:7px 0;font-size:.9rem;line-height:1.28;overflow-wrap:anywhere;color:var(--b-ink);border-bottom:1px solid var(--b-line)}
+
+/* reserva del bartender */
+.section-vip{margin-top:clamp(26px,6vw,38px);padding:clamp(24px,5vw,34px) clamp(14px,3.6vw,26px) clamp(16px,3vw,22px);
+  border:1px solid var(--b-gold);outline:1px solid var(--b-line);outline-offset:3px}
+
+/* ---- pie ---- */
+.foot{text-align:center;padding:clamp(20px,4vw,30px) 0 clamp(24px,5vw,40px)}
+.foot .botanic-bottom{margin-bottom:clamp(10px,2.4vw,16px)}
+.foot-name{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.02rem;letter-spacing:.2em;color:var(--ink);margin:0}
+.foot-tag{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:300;margin:6px 0 0}
+.foot-links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;padding:0}
+.foot-links a{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:6px 0}
+.foot-links a:hover{color:var(--ink)}
+
+/* ---- volver arriba ---- */
+.totop{position:fixed;right:16px;bottom:16px;z-index:40;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--tan);background:var(--olive);color:var(--crema);font-size:1.1rem;cursor:pointer;
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;box-shadow:0 3px 12px rgba(50,40,20,.28)}
+.totop.show{opacity:1;visibility:visible}
+
+/* ======================= INICIO ======================= */
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:clamp(18px,4.4vw,26px) auto 0;max-width:520px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:2px;
+  font-family:"Jost",sans-serif;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;text-decoration:none;cursor:pointer;
+  border:1px solid var(--olive);background:var(--olive);color:var(--crema);transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--olive-deep);border-color:var(--olive-deep)}
+.btn-ghost{background:transparent;color:var(--olive);border-color:var(--tan)}
+.btn-ghost:hover{background:var(--crema-deep);color:var(--ink);border-color:var(--olive)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn svg{width:17px;height:17px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.status{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;font-size:.74rem;letter-spacing:.06em;color:var(--muted)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--terracota);flex:0 0 auto}
+.status.is-open::before{background:var(--green)}
+.prose{font-weight:300;font-size:.98rem;line-height:1.75;color:var(--ink);max-width:46ch;margin:0 auto 14px;text-align:center}
+.block-sub{text-align:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.06rem;color:var(--muted);margin:-6px auto 22px;max-width:40ch;text-wrap:balance}
+
+/* imperdibles */
+.hl-grid{display:grid;grid-template-columns:1fr;gap:14px;max-width:620px;margin:0 auto}
+.hl-card{border:1px solid var(--tan-soft);background:var(--panel);padding:20px 16px 18px}
+.hl-more{text-align:center;margin:24px 0 0}
+
+/* reservas */
+.form{max-width:460px;margin:0 auto;display:grid;gap:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:grid;gap:6px;text-align:left;min-width:0}
+.field label{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.field input,.field select,.field textarea{width:100%;min-width:0;min-height:46px;padding:10px 12px;border:1px solid var(--tan);border-radius:2px;
+  background:var(--panel);color:var(--ink);font-family:"Jost",sans-serif;font-size:1rem;font-weight:400;-webkit-appearance:none;appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--olive) 50%),linear-gradient(135deg,var(--olive) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+.field textarea{min-height:84px;resize:vertical;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--olive);outline-offset:1px;border-color:var(--olive)}
+.form .btn{width:100%}
+.form-err{color:var(--terracota);font-size:.86rem;text-align:center;margin:0}
+.form-note{text-align:center;font-size:.8rem;color:var(--muted);margin:0}
+
+/* visítanos */
+.visit{display:grid;gap:26px;max-width:600px;margin:0 auto;text-align:center}
+.sub-h{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 10px}
+.addr{font-size:1rem;line-height:1.6;margin:0}
+.map{aspect-ratio:4/3;width:100%;border:1px solid var(--tan);background:var(--panel)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.hours-title{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.16rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
+.hours{width:100%;max-width:380px;margin:0 auto;border-collapse:collapse;font-size:.9rem}
+.hours th,.hours td{padding:8px 4px;border-bottom:1px dotted var(--tan-soft);font-weight:300}
+.hours th{text-align:left}
+.hours td{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.today th,.hours tr.today td{font-weight:500;color:var(--olive)}
+
+/* contacto */
+.contact{display:grid;gap:26px;max-width:520px;margin:0 auto;text-align:center}
+.contact .hero-actions{margin-top:0}
+.socials{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.social{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid var(--tan);border-radius:50%;color:var(--olive)}
+.social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.social:hover{background:var(--crema-deep);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chip{border:1px solid var(--tan-soft);padding:5px 12px;font-size:.78rem;letter-spacing:.04em;background:var(--panel)}
+
+/* galería (aparece sola cuando hay fotos en data/site.json) */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border:1px solid var(--tan-soft)}
+
+/* datos pendientes: solo mientras faltan en data/site.json */
+.pending{display:inline-block;border:1px dashed var(--terracota);color:var(--terracota);padding:6px 12px;font-size:.78rem;letter-spacing:.02em;background:rgba(184,87,68,.05)}
+
+/* 404 */
+.nf{text-align:center;padding:clamp(30px,8vw,60px) 0 10px}
+
+/* números a la altura de las letras en la serif ("Plaza 33", "350 g") */
+.section-title,.section-note,.block-title,.block-sub,.dish-name,.dish-sub,.dish-orig,.drink-list .dq,.en-line,.builder-dish,.foot-name{font-variant-numeric:lining-nums}
+
+/* foco visible */
+.btn:focus-visible,.social:focus-visible,.langbtn:focus-visible,.langmenu button:focus-visible,.catnav a:focus-visible,.brand-link:focus-visible,.foot-links a:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+
+@media (min-width:560px){ .hl-grid{grid-template-columns:1fr 1fr} }
+@media (min-width:640px){ .promo-list{columns:3} }
+@media (min-width:760px){ .frame{margin-top:26px;margin-bottom:26px} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .catnav-inner{scroll-behavior:auto} }
