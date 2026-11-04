@@ -73,7 +73,7 @@
   }
 
   // Barra de secciones: resalta la sección visible y la mantiene a la vista
-  var links = [].slice.call(document.querySelectorAll('.catnav a[href^="#"]'));
+  var links = [].slice.call(document.querySelectorAll('.catnav-inner a[href^="#"]'));
   var map = {};
   links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
   var inner = document.querySelector('.catnav-inner'), cur = null;
@@ -93,6 +93,18 @@
     Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
 
+  // Barra "Reservar" del celular: se aparta cuando ya hay otro botón a la vista o se está llenando el formulario
+  var bar = document.querySelector('.reserve-bar');
+  var near = [].slice.call(document.querySelectorAll('[data-reserve-near]'));
+  function placeBar() {
+    if (!bar) return;
+    bar.classList.toggle('off', near.some(function (el) {
+      var r = el.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0;
+    }));
+  }
+  placeBar();
+
   // Volver arriba
   var top = document.querySelector('.totop');
   if (top) {
@@ -101,7 +113,7 @@
     window.addEventListener('scroll', function () {
       if (ticking) return;
       ticking = true;
-      requestAnimationFrame(function () { top.classList.toggle('show', window.scrollY > 640); ticking = false; });
+      requestAnimationFrame(function () { top.classList.toggle('show', window.scrollY > 640); placeBar(); ticking = false; });
     }, { passive: true });
   }
 })();
